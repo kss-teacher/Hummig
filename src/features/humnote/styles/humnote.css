@@ -1,0 +1,728 @@
+@layer components {
+.humnote-panel {
+width: 100%;
+}
+
+.humnote-lcd {
+transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.humnote-lcd.is-recording {
+border-color: rgba(244, 63, 94, 0.72);
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 0 22px rgba(244, 63, 94, 0.24);
+}
+
+.humnote-lcd.is-count-in {
+border-color: rgba(245, 158, 11, 0.78);
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 0 22px rgba(245, 158, 11, 0.26);
+}
+
+.humnote-lcd.is-analyzing {
+border-color: rgba(56, 189, 248, 0.72);
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 0 20px rgba(56, 189, 248, 0.22);
+}
+
+.humnote-lcd.is-locked {
+border-color: rgba(16, 185, 129, 0.65);
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 0 18px rgba(16, 185, 129, 0.22);
+}
+
+.humnote-note-readout {
+font-variant-numeric: tabular-nums;
+line-height: 1;
+transition: color 0.12s ease;
+}
+
+.humnote-rec-dot {
+display: inline-block;
+width: 0.5rem;
+height: 0.5rem;
+border-radius: 9999px;
+background-color: var(--studio-danger);
+animation: humnote-rec-pulse 1.1s ease-in-out infinite;
+}
+
+.humnote-meter-track {
+position: relative;
+width: 100%;
+height: 0.5rem;
+border-radius: 9999px;
+background-color: var(--studio-bg);
+border: 1px solid var(--studio-border);
+overflow: hidden;
+}
+
+.humnote-meter-fill {
+position: absolute;
+inset-block: 0;
+left: 0;
+border-radius: 9999px;
+background: linear-gradient(90deg, #059669 0%, #34d399 75%, #fbbf24 100%);
+transition: width 0.06s linear;
+}
+
+.humnote-meter-gate {
+position: absolute;
+top: -1px;
+bottom: -1px;
+width: 2px;
+background-color: #f8fafc;
+box-shadow: 0 0 6px rgba(248, 250, 252, 0.75);
+transform: translateX(-50%);
+pointer-events: none;
+}
+
+.humnote-progress-track {
+position: relative;
+width: 100%;
+height: 0.375rem;
+border-radius: 9999px;
+background-color: var(--studio-bg);
+border: 1px solid var(--studio-border);
+overflow: hidden;
+}
+
+.humnote-progress-fill {
+height: 100%;
+border-radius: 9999px;
+background: linear-gradient(90deg, #0ea5e9 0%, #34d399 100%);
+transition: width 0.14s ease;
+}
+
+.humnote-gate-slider {
+-webkit-appearance: none;
+appearance: none;
+width: 100%;
+height: 6px;
+border-radius: 9999px;
+background: var(--studio-border);
+outline: none;
+cursor: pointer;
+accent-color: #34d399;
+}
+
+.humnote-gate-slider::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 16px;
+height: 16px;
+border-radius: 9999px;
+background: var(--studio-accent);
+border: 2px solid #a7f3d0;
+box-shadow: 0 2px 6px rgba(16, 185, 129, 0.45);
+cursor: pointer;
+transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.humnote-gate-slider::-webkit-slider-thumb:hover {
+background: #34d399;
+transform: scale(1.08);
+}
+
+.humnote-gate-slider::-moz-range-thumb {
+width: 16px;
+height: 16px;
+border-radius: 9999px;
+background: var(--studio-accent);
+border: 2px solid #a7f3d0;
+box-shadow: 0 2px 6px rgba(16, 185, 129, 0.45);
+cursor: pointer;
+transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.humnote-gate-slider::-moz-range-track {
+height: 6px;
+border-radius: 9999px;
+background: var(--studio-border);
+}
+
+.humnote-gate-slider:focus-visible {
+outline: 2px solid var(--studio-accent);
+outline-offset: 4px;
+}
+
+.staff-viewport {
+position: relative;
+width: 100%;
+border-radius: 14px;
+border: 1px solid var(--studio-border-strong);
+background-color: #ffffff;
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 6px 18px rgba(0, 0, 0, 0.3);
+overflow: hidden;
+}
+
+.staff-scroll-container {
+position: relative;
+width: 100%;
+overflow-x: auto;
+overflow-y: auto;
+max-height: 460px;
+background-color: #ffffff;
+color: #0f172a;
+-webkit-overflow-scrolling: touch;
+overscroll-behavior: contain;
+scrollbar-width: thin;
+scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.staff-scroll-container::-webkit-scrollbar {
+height: 6px;
+width: 6px;
+}
+
+.staff-scroll-container::-webkit-scrollbar-track {
+background-color: #f1f5f9;
+}
+
+.staff-scroll-container::-webkit-scrollbar-thumb {
+background-color: #cbd5e1;
+border-radius: 9999px;
+}
+
+.staff-scroll-container.is-dragging,
+.staff-svg.is-dragging {
+cursor: grabbing !important;
+touch-action: none !important;
+user-select: none !important;
+}
+
+body.is-staff-dragging {
+cursor: grabbing !important;
+touch-action: none !important;
+user-select: none !important;
+-webkit-user-select: none !important;
+}
+
+.staff-svg {
+display: block;
+max-width: none;
+height: auto;
+shape-rendering: geometricPrecision;
+user-select: none;
+-webkit-user-select: none;
+}
+
+.staff-tap-zone {
+cursor: crosshair;
+}
+
+.staff-line {
+stroke: #64748b;
+stroke-width: 1;
+}
+
+.staff-ledger-line {
+stroke: #334155;
+stroke-width: 1.2;
+}
+
+.staff-barline {
+stroke: #334155;
+stroke-width: 1.3;
+}
+
+.staff-repeat-barline {
+stroke: #0f172a;
+}
+
+.staff-bar-highlight {
+fill: rgba(14, 165, 233, 0.08);
+stroke: rgba(14, 165, 233, 0.25);
+stroke-width: 1;
+pointer-events: none;
+}
+
+.staff-bar-highlight.is-active {
+fill: rgba(16, 185, 129, 0.09);
+stroke: rgba(16, 185, 129, 0.35);
+}
+
+.staff-tie-path {
+fill: none;
+stroke: #0f172a;
+stroke-width: 1.5;
+stroke-linecap: round;
+pointer-events: none;
+}
+
+.staff-tie-path.is-playing {
+stroke: #059669;
+}
+
+.staff-triplet-bracket {
+fill: none;
+stroke: #475569;
+stroke-width: 1;
+pointer-events: none;
+}
+
+.staff-triplet-label {
+fill: #334155;
+font-size: 9px;
+font-weight: 800;
+pointer-events: none;
+}
+
+.staff-chord-label {
+fill: #1e293b;
+font-weight: 800;
+cursor: pointer;
+transition: fill 0.1s ease;
+}
+
+.staff-chord-label.is-active {
+fill: #0284c7;
+}
+
+.staff-chord-label.is-playing {
+fill: #059669;
+}
+
+.staff-chord-label.is-clash {
+fill: #e11d48;
+}
+
+.staff-playhead {
+stroke: #059669;
+stroke-width: 2;
+stroke-opacity: 0.75;
+pointer-events: none;
+}
+
+.score-note-group {
+cursor: grab;
+touch-action: none;
+transition: filter 0.08s ease, opacity 0.08s ease;
+}
+
+.score-note-group:active {
+cursor: grabbing;
+}
+
+.score-note-group .note-hit-area {
+fill: transparent;
+stroke: none;
+pointer-events: all;
+}
+
+.score-note-group .note-selection-box {
+fill: rgba(37, 99, 235, 0.1);
+stroke: rgba(37, 99, 235, 0.52);
+stroke-width: 1.25;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.08s ease, fill 0.08s ease, stroke 0.08s ease;
+}
+
+.score-note-group.is-rest {
+opacity: 0.88;
+}
+
+.score-note-group.is-clash ellipse:not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]),
+.score-note-group.is-clash circle:not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]),
+.score-note-group.is-clash polygon:not([fill="none"]):not([fill="transparent"]),
+.score-note-group.is-clash text,
+.score-note-group.is-clash path:not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]),
+.score-note-group.is-dissonant ellipse:not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]),
+.score-note-group.is-dissonant circle:not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]),
+.score-note-group.is-dissonant text {
+fill: #e11d48;
+}
+
+.score-note-group.is-clash line,
+.score-note-group.is-clash [stroke]:not([stroke="none"]):not(.note-hit-area):not(.note-selection-box),
+.score-note-group.is-dissonant line,
+.score-note-group.is-dissonant [stroke]:not([stroke="none"]):not(.note-hit-area):not(.note-selection-box) {
+stroke: #e11d48;
+}
+
+.score-note-group.is-selected {
+filter: drop-shadow(0 0 3px rgba(37, 99, 235, 0.35));
+}
+
+.score-note-group.is-selected .note-selection-box {
+opacity: 1;
+}
+
+.score-note-group.is-selected ellipse:not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]),
+.score-note-group.is-selected circle:not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]),
+.score-note-group.is-selected polygon:not([fill="none"]):not([fill="transparent"]),
+.score-note-group.is-selected text,
+.score-note-group.is-selected rect:not(.note-hit-area):not(.note-selection-box):not([fill="none"]):not([fill="transparent"]),
+.score-note-group.is-selected path:not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]) {
+fill: #2563eb;
+}
+
+.score-note-group.is-selected line,
+.score-note-group.is-selected [stroke]:not([stroke="none"]):not(.note-hit-area):not(.note-selection-box) {
+stroke: #2563eb;
+}
+
+.score-note-group.is-dragging {
+cursor: grabbing;
+filter: drop-shadow(0 0 5px rgba(217, 119, 6, 0.5));
+}
+
+.score-note-group.is-dragging .note-selection-box {
+opacity: 1;
+fill: rgba(245, 158, 11, 0.14);
+stroke: rgba(217, 119, 6, 0.72);
+}
+
+.score-note-group.is-dragging ellipse:not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]),
+.score-note-group.is-dragging circle:not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]),
+.score-note-group.is-dragging polygon:not([fill="none"]):not([fill="transparent"]),
+.score-note-group.is-dragging text,
+.score-note-group.is-dragging rect:not(.note-hit-area):not(.note-selection-box):not([fill="none"]):not([fill="transparent"]),
+.score-note-group.is-dragging path:not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]) {
+fill: #d97706;
+}
+
+.score-note-group.is-dragging line,
+.score-note-group.is-dragging [stroke]:not([stroke="none"]):not(.note-hit-area):not(.note-selection-box) {
+stroke: #d97706;
+}
+
+.score-note-group.is-playing {
+opacity: 1;
+filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.52));
+}
+
+.score-note-group.is-playing .note-selection-box {
+opacity: 1;
+fill: rgba(16, 185, 129, 0.14);
+stroke: rgba(5, 150, 105, 0.65);
+}
+
+.score-note-group.is-playing ellipse,
+.score-note-group.is-playing.is-selected ellipse {
+fill: #059669;
+}
+
+.score-note-group.is-playing ellipse[fill="#fff"],
+.score-note-group.is-playing ellipse[fill="#ffffff"],
+.score-note-group.is-playing ellipse[fill="white"],
+.score-note-group.is-playing.is-selected ellipse[fill="#fff"],
+.score-note-group.is-playing.is-selected ellipse[fill="#ffffff"],
+.score-note-group.is-playing.is-selected ellipse[fill="white"] {
+fill: #ffffff;
+stroke: #059669;
+}
+
+.score-note-group.is-playing circle:not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]),
+.score-note-group.is-playing polygon:not([fill="none"]):not([fill="transparent"]),
+.score-note-group.is-playing text,
+.score-note-group.is-playing rect:not(.note-hit-area):not(.note-selection-box):not([fill="none"]):not([fill="transparent"]),
+.score-note-group.is-playing path:not([fill="none"]):not([fill="transparent"]):not([fill="#fff"]):not([fill="#ffffff"]):not([fill="white"]) {
+fill: #059669;
+}
+
+.score-note-group.is-playing line,
+.score-note-group.is-playing [stroke]:not([stroke="none"]):not(.note-hit-area):not(.note-selection-box) {
+stroke: #059669;
+}
+
+.score-note-group .note-hit-area,
+.score-note-group.is-selected .note-hit-area,
+.score-note-group.is-playing .note-hit-area,
+.score-note-group.is-dragging .note-hit-area,
+.score-note-group.is-clash .note-hit-area {
+fill: transparent;
+stroke: none;
+}
+
+.edit-deck {
+display: flex;
+flex-direction: column;
+gap: 0.45rem;
+}
+
+.edit-deck-row {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 0.35rem;
+}
+
+.edit-deck-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 0.25rem;
+min-height: 34px;
+padding: 0 0.5rem;
+border-radius: 9px;
+border: 1px solid var(--studio-border-strong);
+background-color: var(--studio-surface);
+color: #cbd5e1;
+font-size: 11px;
+font-weight: 800;
+line-height: 1;
+cursor: pointer;
+user-select: none;
+transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.1s ease, opacity 0.12s ease;
+}
+
+.edit-deck-btn:active {
+transform: scale(0.96);
+}
+
+.edit-deck-btn:disabled,
+.edit-deck-btn.is-disabled {
+opacity: 0.32;
+cursor: not-allowed;
+pointer-events: none;
+}
+
+.edit-deck-btn:focus-visible {
+outline: 2px solid var(--studio-accent);
+outline-offset: 2px;
+}
+
+.edit-deck-btn.is-active {
+background-color: rgba(16, 185, 129, 0.18);
+border-color: rgba(52, 211, 153, 0.72);
+color: #6ee7b7;
+}
+
+.edit-deck-btn.is-warning {
+background-color: rgba(245, 158, 11, 0.16);
+border-color: rgba(251, 191, 36, 0.65);
+color: #fcd34d;
+}
+
+.edit-deck-btn.is-danger {
+background-color: rgba(244, 63, 94, 0.14);
+border-color: rgba(251, 113, 133, 0.55);
+color: #fda4af;
+}
+
+.glyph-btn svg {
+display: block;
+flex-shrink: 0;
+}
+
+.chord-editor-panel {
+border-radius: 12px;
+border: 1px solid var(--studio-border);
+background-color: rgba(2, 6, 23, 0.75);
+padding: 0.625rem;
+}
+
+.chord-slot-btn {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+min-height: 44px;
+padding: 0.25rem 0.35rem;
+border-radius: 10px;
+border: 1px solid var(--studio-border-strong);
+background-color: var(--studio-surface);
+color: var(--studio-text-muted);
+font-size: 12px;
+font-weight: 800;
+cursor: pointer;
+user-select: none;
+transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.1s ease;
+}
+
+.chord-slot-btn:active {
+transform: scale(0.96);
+}
+
+.chord-slot-btn.has-chord {
+color: #e2e8f0;
+border-color: #475569;
+}
+
+.chord-slot-btn.is-active {
+background-color: rgba(14, 165, 233, 0.18);
+border-color: rgba(56, 189, 248, 0.8);
+color: #bae6fd;
+}
+
+.chord-slot-btn.is-clash {
+background-color: rgba(244, 63, 94, 0.15);
+border-color: rgba(251, 113, 133, 0.72);
+color: #fecdd3;
+}
+
+.chord-picker-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-height: 34px;
+padding: 0 0.45rem;
+border-radius: 9px;
+border: 1px solid var(--studio-border);
+background-color: var(--studio-surface);
+color: #cbd5e1;
+font-size: 11px;
+font-weight: 800;
+cursor: pointer;
+user-select: none;
+transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.chord-picker-btn.is-recommended {
+border-color: rgba(16, 185, 129, 0.42);
+color: #a7f3d0;
+}
+
+.chord-picker-btn.is-selected {
+background-color: var(--studio-accent);
+border-color: #6ee7b7;
+color: #022c22;
+}
+
+.scores-panel {
+width: 100%;
+}
+
+.score-list-card {
+border-radius: 13px;
+border: 1px solid var(--studio-border);
+background-color: rgba(15, 23, 42, 0.92);
+transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.score-list-card.is-active {
+border-color: rgba(16, 185, 129, 0.65);
+background-color: rgba(16, 185, 129, 0.08);
+}
+
+.score-list-card.is-dirty {
+border-color: rgba(245, 158, 11, 0.55);
+}
+
+.score-empty-state {
+border-radius: 14px;
+border: 1px dashed var(--studio-border-strong);
+background-color: rgba(2, 6, 23, 0.55);
+}
+
+.a4-sheet {
+background-color: #ffffff;
+color: #0f172a;
+border-radius: 14px;
+border: 1px solid #e2e8f0;
+box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+}
+
+.a4-staff-mount {
+width: 100%;
+overflow-x: auto;
+background-color: #ffffff;
+}
+
+.a4-staff-mount svg {
+display: block;
+width: 100%;
+height: auto;
+}
+}
+
+@media (hover: hover) {
+.score-note-group:hover:not(.is-playing):not(.is-dragging):not(.is-selected) .note-selection-box {
+opacity: 0.45;
+}
+
+.edit-deck-btn:hover:not(:disabled):not(.is-disabled):not(.is-active):not(.is-danger):not(.is-warning),
+.chord-slot-btn:hover:not(.is-active):not(.is-clash),
+.chord-picker-btn:hover:not(.is-selected) {
+border-color: #475569;
+color: #ffffff;
+}
+
+.score-list-card:hover:not(.is-active) {
+border-color: var(--studio-border-strong);
+}
+}
+
+@keyframes humnote-rec-pulse {
+0%,
+100% {
+opacity: 1;
+transform: scale(1);
+}
+
+50% {
+opacity: 0.45;
+transform: scale(0.86);
+}
+}
+
+@media print {
+.staff-viewport,
+.staff-scroll-container {
+border: 0 !important;
+box-shadow: none !important;
+max-height: none !important;
+overflow: visible !important;
+background-color: #ffffff !important;
+}
+
+.staff-bar-highlight,
+.staff-playhead,
+.score-note-group .note-selection-box {
+display: none !important;
+}
+
+.score-note-group,
+.score-note-group.is-selected,
+.score-note-group.is-playing,
+.score-note-group.is-dragging {
+filter: none !important;
+}
+
+.score-note-group.is-playing ellipse,
+.score-note-group.is-selected ellipse,
+.score-note-group.is-dragging ellipse {
+fill: #0f172a !important;
+}
+
+.score-note-group.is-playing ellipse[fill="#fff"],
+.score-note-group.is-playing ellipse[fill="#ffffff"],
+.score-note-group.is-playing ellipse[fill="white"],
+.score-note-group.is-selected ellipse[fill="#fff"],
+.score-note-group.is-selected ellipse[fill="#ffffff"],
+.score-note-group.is-selected ellipse[fill="white"] {
+fill: #ffffff !important;
+stroke: #0f172a !important;
+}
+
+.score-note-group.is-playing line,
+.score-note-group.is-selected line,
+.score-note-group.is-playing [stroke]:not([stroke="none"]):not(.note-hit-area),
+.score-note-group.is-selected [stroke]:not([stroke="none"]):not(.note-hit-area) {
+stroke: #0f172a !important;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+.humnote-lcd,
+.humnote-note-readout,
+.humnote-meter-fill,
+.humnote-progress-fill,
+.humnote-gate-slider::-webkit-slider-thumb,
+.humnote-gate-slider::-moz-range-thumb,
+.staff-chord-label,
+.score-note-group,
+.score-note-group .note-selection-box,
+.edit-deck-btn,
+.chord-slot-btn,
+.chord-picker-btn,
+.score-list-card {
+transition: none;
+}
+
+.humnote-rec-dot {
+animation: none;
+}
+
+.edit-deck-btn:active,
+.chord-slot-btn:active {
+transform: none;
+}
+}
