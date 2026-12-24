@@ -1,0 +1,90 @@
+@page {
+size: A4 portrait;
+margin: 12mm;
+}
+
+@media print {
+html,
+body {
+color-scheme: light;
+background: #ffffff !important;
+color: #0f172a !important;
+margin: 0 !important;
+padding: 0 !important;
+width: 100% !important;
+height: auto !important;
+overflow: visible !important;
+print-color-adjust: exact;
+-webkit-print-color-adjust: exact;
+}
+
+.no-print,
+[data-print-hide],
+#infoModal,
+#studioDialogModal,
+#toastBox {
+display: none !important;
+}
+
+body:has(#sheetFullscreenModal:not(.hidden)) #app {
+display: none !important;
+}
+
+body:has(#sheetFullscreenModal:not(.hidden)) #modals-root,
+body:has(#sheetFullscreenModal:not(.hidden)) #sheetFullscreenModal {
+position: static !important;
+inset: auto !important;
+display: block !important;
+overflow: visible !important;
+margin: 0 !important;
+padding: 0 !important;
+background: #ffffff !important;
+}
+
+body:has(#sheetFullscreenModal:not(.hidden)) #sheetFullscreenModal > div {
+max-width: none !important;
+width: 100% !important;
+margin: 0 !important;
+padding: 0 !important;
+}
+
+body:has(#sheetFullscreenModal:not(.hidden)) #a4SheetContainer {
+position: static !important;
+width: 100% !important;
+max-width: none !important;
+margin: 0 !important;
+padding: 0 !important;
+border: 0 !important;
+border-radius: 0 !important;
+box-shadow: none !important;
+background: #ffffff !important;
+color: #0f172a !important;
+}
+
+#a4SheetContainer > div:first-child {
+break-after: avoid;
+page-break-after: avoid;
+}
+
+#a4StaffMount {
+width: 100% !important;
+overflow: visible !important;
+}
+
+#a4StaffMount svg {
+display: block !important;
+width: 100% !important;
+max-width: 100% !important;
+height: auto !important;
+}
+
+.print-avoid-break {
+break-inside: avoid;
+page-break-inside: avoid;
+}
+
+.print-page-break {
+break-before: page;
+page-break-before: always;
+}
+}
