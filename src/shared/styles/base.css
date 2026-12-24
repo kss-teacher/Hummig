@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+@import "@fontsource/inter/900.css";
+
+@theme {
+--font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+:root {
+color-scheme: dark;
+--studio-bg: #020617;
+--studio-surface: #0f172a;
+--studio-surface-alt: #0b1222;
+--studio-border: #1e293b;
+--studio-border-strong: #334155;
+--studio-text: #f8fafc;
+--studio-text-muted: #94a3b8;
+--studio-accent: #10b981;
+--studio-accent-strong: #059669;
+--studio-danger: #f43f5e;
+--studio-warning: #f59e0b;
+}
+
+{
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+margin: 0;
+padding: 0;
+background-color: var(--studio-bg);
+color: var(--studio-text);
+font-family: var(--font-sans);
+overflow-x: hidden;
+}
+}
