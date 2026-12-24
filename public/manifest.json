@@ -1,0 +1,30 @@
+{
+"name": "HumNote Studio",
+"short_name": "HumNote",
+"description": "On-device vocal humming transcription, SVG staff editor, tuner, and metronome.",
+"lang": "ko",
+"start_url": "/",
+"scope": "/",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#020617",
+"theme_color": "#020617",
+"categories": [
+"music",
+"utilities"
+],
+"icons": [
+{
+"src": "/icons/icon-192.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "/icons/icon-512.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
+}
+]
+}
